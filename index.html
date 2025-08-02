@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Cute Birthday Site 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to top right, #fff0f5, #ffd1dc);
+      font-family: 'Comic Neue', cursive;
+      margin: 0;
+      padding: 0;
+      color: #d500f9;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #startScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #fff0f5;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #startScreen button {
+      background: #ff90c2;
+      border: none;
+      padding: 16px 32px;
+      font-size: 1.3rem;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #startScreen button:hover {
+      background: #ff6ca1;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      margin: 40px 0 20px;
+      color: #ff1493;
+      text-align: center;
+      text-shadow: 2px 2px #fff0f5;
+    }
+
+    .section {
+      background: rgba(255, 245, 251, 0.95);
+      margin: 40px auto;
+      padding: 30px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(255, 0, 255, 0.15);
+    }
+
+    button {
+      background: #ff90c2;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff6ca1;
+    }
+
+    #gifMessage {
+      font-size: 1.5rem;
+      margin: 20px;
+      color: #ff69b4;
+      text-align: center;
+    }
+
+    #cakePopup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.1);
+      background: #fff0f5;
+      padding: 60px 40px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      z-index: 10000;
+      animation: popup 0.5s forwards;
+    }
+
+    @keyframes popup {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    #cakePopup img {
+      width: 300px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    #cakePopupClose {
+      background: #ff69b4;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #cakePopupClose:hover {
+      background: #ff1493;
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #fff, 0 0 10px #f0f;
+      animation: sparkle 1s ease-out infinite;
+    }
+
+    @keyframes sparkle {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(2); }
+    }
+  </style>
+</head>
+<body>
+	<audio autoplay loop>	
+  	<source src="vinay.mp3" type="audio/mp3">
+  	Your browser does not support the audio element.
+	</audio>
+
+  <div id="startScreen">
+    <h2 style="font-family:'Pacifico'; font-size:2.5rem; color:#d500f9;">🎂 Ready for a Surprise? 🎉</h2>
+    <button onclick="startSite()">Start Celebration 🎈</button>
+  </div>
+
+  <h1>🎂 Happy Birthday Golu! 🎉</h1>
+
+  <div id="gifMessage"></div>
+  <div id="cakePopup">
+    <img src="https://images.unsplash.com/photo-1517427294546-5aa121f68e8a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2FrZXxlbnwwfHwwfHx8MA%3D%3D" alt="Chocolate Cake">
+    <p>🎂 Enjoy your delicious cake! 💖</p>
+    <button id="cakePopupClose" onclick="closeCake()">Close</button>
+  </div>
+
+  <div class="section">
+    <h3>📬 A Special Birthday Message</h3>
+    <p style="font-size: 1.2rem; color: #d81b60">
+      Dear Friend, on your birthday, I just want to say how grateful I am to have you in my life. You bring so much happiness, love, and laughter to everyone around you. I hope your day is filled with as much joy as you give to others! 🎉💕 May all your dreams come true and may this year be full of beautiful moments. 🥳
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>🎁 A Little Surprise</h3>
+    <p>Click the button below for a sweet surprise!</p>
+    <button onclick="bringCake()">🎂 Show Cake</button>
+  </div>
+
+  <audio id="birthdayMusic" preload="auto">
+    <source src="vinay.mp3" type="audio/mp3">
+  </audio>
+
+  <canvas class="confetti"></canvas>
+
+  <script>
+    const music = document.getElementById('birthdayMusic');
+    let confettiCanvas = document.querySelector('.confetti');
+
+    function startSite() {
+      document.getElementById('startScreen').style.display = 'none';
+      music.volume = 1.0;
+      music.play().catch(err => console.log("Autoplay blocked:", err));
+      launchConfetti();
+      startSparkles();
+    }
+
+    // Fallback to start music on first interaction
+    document.body.addEventListener('click', () => {
+      music.volume = 1.0;
+      music.play().catch(() => {});
+    }, { once: true });
+
+    function showMessage(msg) {
+      const msgBox = document.getElementById('gifMessage');
+      msgBox.textContent = msg;
+      msgBox.style.opacity = 0;
+      msgBox.style.transform = 'scale(0.8)';
+      msgBox.style.transition = 'all 0.4s ease';
+      setTimeout(() => {
+        msgBox.style.opacity = 1;
+        msgBox.style.transform = 'scale(1.1)';
+      }, 100);
+      setTimeout(() => {
+        msgBox.style.transform = 'scale(1)';
+      }, 500);
+    }
+
+    function bringCake() {
+      showMessage('🎂 Enjoy your delicious cake!');
+      document.getElementById('cakePopup').style.display = 'block';
+    }
+
+    function closeCake() {
+      document.getElementById('cakePopup').style.display = 'none';
+    }
+
+    function launchConfetti() {
+      const ctx = confettiCanvas.getContext('2d');
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      let pieces = [];
+
+      for (let i = 0; i < 100; i++) {
+        pieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 20 + 10,
+          color: `hsl(${Math.random() * 360}, 100%, 75%)`
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (let p of pieces) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        update();
+        requestAnimationFrame(draw);
+      }
+
+      function update() {
+        for (let p of pieces) {
+          p.y += Math.cos(p.d) + 1 + p.r / 2;
+          if (p.y > confettiCanvas.height) {
+            p.y = -10;
+            p.x = Math.random() * confettiCanvas.width;
+          }
+        }
+      }
+
+      draw();
+    }
+
+    function startSparkles() {
+      setInterval(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.top = `${Math.random() * window.innerHeight}px`;
+        sparkle.style.left = `${Math.random() * window.innerWidth}px`;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+      }, 150);
+    }
+  </script>
+</body>
+</html>
